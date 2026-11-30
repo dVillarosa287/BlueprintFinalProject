@@ -1,0 +1,216 @@
+/*
+ * globals.css
+ * -----------
+ * All the styles for the app in one place. We use CSS variables (the --names)
+ * for colors so light mode and dark mode only have to change the variables.
+ */
+
+:root {
+  --bg: #f5f7fb;
+  --card: #ffffff;
+  --text: #1c2333;
+  --muted: #667085;
+  --border: #dde2ec;
+  --primary: #2156d9;
+  --primary-text: #ffffff;
+  --green: #12805c;
+  --red: #c4320a;
+}
+
+/* automatically switch to dark colors if the computer is in dark mode */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #10141c;
+    --card: #1a202c;
+    --text: #e6e9ef;
+    --muted: #98a2b3;
+    --border: #2d3646;
+    --primary: #5b8cff;
+    --primary-text: #0b0f17;
+    --green: #3ccf91;
+    --red: #ff7a59;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+}
+
+a {
+  color: var(--primary);
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 16px 48px;
+}
+
+/* ---------- navbar ---------- */
+.navbar {
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 24px;
+}
+.navbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+.brand {
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: var(--text);
+  text-decoration: none;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* ---------- reusable bits ---------- */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+.muted {
+  color: var(--muted);
+}
+.positive {
+  color: var(--green);
+}
+.negative {
+  color: var(--red);
+}
+.error-text {
+  color: var(--red);
+  font-weight: 500;
+}
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+.hero {
+  max-width: 620px;
+}
+.notes {
+  white-space: pre-wrap; /* keeps the user's line breaks */
+}
+
+/* ---------- buttons ---------- */
+.button {
+  display: inline-block;
+  background: var(--primary);
+  color: var(--primary-text);
+  border: none;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+.button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.button-secondary {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 6px 12px;
+}
+
+/* ---------- form ---------- */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 640px;
+}
+.form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 500;
+  flex: 1;
+}
+.form-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.form input,
+.form textarea {
+  font: inherit;
+  padding: 9px 11px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* ---------- tables ---------- */
+.report-table,
+.metrics-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.report-table th,
+.report-table td,
+.metrics-table th,
+.metrics-table td {
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--border);
+}
+.metrics-table th {
+  width: 30%;
+  font-weight: 500;
+}
+.metrics-table td:nth-child(2) {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums; /* lines the digits up nicely */
+  white-space: nowrap;
+}
+
+/* on phones, the tables scroll sideways instead of squishing */
+@media (max-width: 640px) {
+  .report-table,
+  .metrics-table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+/* a button that looks like a link (used for "Create an account" on the login form) */
+.link-button {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--primary);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
